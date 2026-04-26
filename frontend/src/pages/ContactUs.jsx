@@ -2,7 +2,7 @@
 import React from "react";
 
 const ContactUs = () => (
-  <div className="container mt-4">
+  <div className="main-container">
     <h2>Contact Us</h2>
     <form>
       <input type="text" placeholder="Your Name" className="form-control mb-2" />

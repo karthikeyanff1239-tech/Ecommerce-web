@@ -1,34 +1,37 @@
 import React from "react";
-import { Link } from "react-router-dom";
-const Cart = ({ cartItems, setCartItems }) => {
+import { useNavigate } from "react-router-dom";
+
+const Cart = ({ cartItems }) => {
+  const navigate = useNavigate();
+
+  const total = cartItems.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
+
   return (
-    <div className="container mt-4">
-      <h2>Your Cart</h2>
+    <div className="main-container">
+      <h2>Cart</h2>
 
       {cartItems.length === 0 ? (
-        <p>No items in cart yet.</p>
+        <p>Empty</p>
       ) : (
         <>
-          <ul className="list-group">
-            {cartItems.map((item) => (
-              <li key={item.id} className="list-group-item d-flex justify-content-between">
-                <span>{item.name} (x{item.quantity})</span>
-                <span>₹{item.price * item.quantity}</span>
-              </li>
-            ))}
-          </ul>
+          {cartItems.map((item) => (
+            <div key={item.id}>
+              {item.name} x {item.quantity}
+            </div>
+          ))}
 
+          <h3>Total: ₹{total}</h3>
+
+          {/* 🔥 ADD THIS */}
           <button
-            className="btn btn-danger mt-3"
-            onClick={() => setCartItems([])}
+            className="btn btn-primary mt-3"
+            onClick={() => navigate("/checkout")}
           >
-            Clear Cart
+            Go to Checkout
           </button>
-          
-
-<Link to="/checkout" className="btn btn-success mt-3">
-  Go to Checkout
-</Link>
         </>
       )}
     </div>

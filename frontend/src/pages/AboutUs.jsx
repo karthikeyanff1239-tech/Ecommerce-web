@@ -2,7 +2,7 @@
 import React from "react";
 
 const AboutUs = () => (
-  <div className="container mt-4">
+  <div className="main-container">
     <h2>About Us</h2>
     <p>
       We are a futuristic T-Shirt Store blending fashion and technology.

@@ -1,31 +1,21 @@
 import express from "express";
-import Cart from "../models/Cart";
 
 const router = express.Router();
 
-router.get("/", async (req, res) => {
-  const cart = await Cart.find();
-  res.json(cart);
-});
-
 router.post("/", async (req, res) => {
-  const { productId, name, price, quantity } = req.body;
+  const { items } = req.body;
 
-  const existing = await Cart.findOne({ productId });
-
-  if (existing) {
-    existing.quantity += quantity;
-    await existing.save();
-  } else {
-    await Cart.create({ productId, name, price, quantity });
+  if (!items || items.length === 0) {
+    return res.status(400).json({ message: "No items in order" });
   }
 
-  res.json({ message: "Added to cart" });
-});
+  console.log("Order received:", items);
 
-router.delete("/", async (req, res) => {
-  await Cart.deleteMany();
-  res.json({ message: "Cart cleared" });
+  // 👉 You can save to DB later
+  res.json({
+    message: "Order placed successfully",
+    order: items,
+  });
 });
 
 export default router;

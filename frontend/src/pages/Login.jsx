@@ -2,7 +2,7 @@ import React from "react";
 
 const Login = () => {
   return (
-    <div className="container mt-4">
+    <div className="main-container">
       <h2>Login</h2>
       <form onSubmit={(e) => e.preventDefault()}>
         <input type="email" placeholder="Email" className="form-control mb-2" />
